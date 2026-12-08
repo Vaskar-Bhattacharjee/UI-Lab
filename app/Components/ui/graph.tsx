@@ -1,6 +1,6 @@
-'use client';
+"use client";
+
 import { useState } from "react";
-import { ChartNoAxesCombined } from "lucide-react";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
@@ -32,13 +32,13 @@ export const Graph = ({
 }) => {
     return (
         <div
-            className={`relative flex w-full flex-1 items-end gap-4 ${className}`}
+            className={`relative flex h-full min-h-0 w-full min-w-0 flex-1 items-end gap-2.5 sm:gap-3 md:gap-4 ${className}`}
         >
             <div className="pointer-events-none absolute inset-0 z-0 flex flex-col justify-between">
                 {[0, 1, 2, 3, 4].map((line) => (
                     <div
                         key={line}
-                        className="w-full border-t border-dashed border-teal-200/20 scale-110"
+                        className="w-full scale-110 border-t border-dashed border-teal-200/20"
                     />
                 ))}
             </div>
@@ -82,7 +82,7 @@ export const Bar = ({
         <div
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            className="group relative z-10 flex h-full flex-1 cursor-pointer items-end"
+            className="group relative z-10 flex h-full min-w-0 flex-1 cursor-pointer items-end"
         >
             <motion.div
                 initial={{ height: 0, opacity: 0 }}
@@ -93,7 +93,7 @@ export const Bar = ({
                     delay: reduceMotion ? 0 : delay,
                     ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative w-full rounded-t-md border border-b-0 border-neutral-700 bg-neutral-300  transition-colors duration-300 ease-out group-hover:bg-neutral-100"
+                className="relative w-full rounded-t-md border border-b-0 border-neutral-700 bg-neutral-300 transition-colors duration-300 ease-out group-hover:bg-neutral-100"
             >
                 <div className="pointer-events-none absolute inset-x-0 bottom-full flex justify-center pb-2">
                     <AnimatePresence>
@@ -114,19 +114,22 @@ export const Bar = ({
                                     },
                                     opacity: { duration: 0.15 },
                                 }}
-                                className="flex flex-col items-center gap-1 whitespace-nowrap rounded-md border border-neutral-700 bg-neutral-900 px-4 py-1.5"
+                                className="flex flex-col items-center gap-1 whitespace-nowrap rounded-md border border-neutral-700 bg-neutral-900 px-2.5 py-1.5 sm:px-4"
                             >
                                 <span className="text-[10px] leading-none text-neutral-500">
                                     {label}
                                 </span>
-                                <span className="flex items-center gap-1 text-xs font-medium leading-none text-neutral-100">
+
+                                <span className="flex items-center gap-1 text-xs leading-none font-medium text-neutral-100">
                                     {value}
+
                                     {trend === "up" && (
                                         <TrendingUp
                                             size={13}
                                             className="text-green-500"
                                         />
                                     )}
+
                                     {trend === "down" && (
                                         <TrendingDown
                                             size={13}

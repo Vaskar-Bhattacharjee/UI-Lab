@@ -5,7 +5,7 @@ import { NavMenus } from "../nav-menu";
 
 export const Navbar = () => {
     return (
-<div className="relative w-full h-full z-50 [border-bottom:1.5px_dashed_#404040] bg-neutral-900/30">
+        <div className="relative w-full h-full z-50 [border-bottom:1.5px_dashed_#404040] bg-neutral-900/30">
             <DesktopNavbar />
             <MobileNavbar />
         </div>
@@ -24,17 +24,16 @@ const DesktopNavbar = () => {
                 <NavMenus />
 
                 <Link
-                    href="/about"
-                    className="rounded-lg px-3 py-2 text-lg font-inter text-neutral-200 transition-colors duration-200 hover:text-neutral-500"
+                    href="/#about"
+                    className="rounded-lg px-3 py-2 text-sm font-inter text-neutral-400 transition-colors duration-200 hover:text-neutral-500"
                 >
                     About
                 </Link>
-
                 <Link
-                    href="/contact"
-                    className="rounded-lg px-3 py-2 text-lg font-inter text-neutral-200 transition-colors duration-200 hover:text-neutral-500"
+                    href="/#pricing"
+                    className="rounded-lg px-3 py-2 text-sm font-inter text-neutral-400 transition-colors duration-200 hover:text-neutral-500"
                 >
-                    Contact
+                    Pricing
                 </Link>
             </div>
         </div>

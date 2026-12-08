@@ -1,3 +1,4 @@
+
 import { cn } from "../lib/utils"
 import { motion, useReducedMotion, type Variants } from "motion/react"
 
@@ -5,16 +6,22 @@ const headingEase = [0.22, 1, 0.36, 1] as const;
 
 const Heading = ({ text, className }: { text: string, className?: string }) => {
     const reduceMotion = useReducedMotion();
+
     return (
         <motion.h1
-        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{
-            duration: 0.5,
-            ease: headingEase,
-        }}
-        className={cn("max-w-[40rem] text-neutral-200 drop-shadow-sm text-wrap font-medium font-inter text-5xl tracking-tight py-2", className)}>
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{
+                duration: 0.5,
+                ease: headingEase,
+            }}
+            className={cn(
+                "max-w-[38rem] text-heading drop-shadow-sm text-wrap font-normal font-inter tracking-[-0.03em] py-2",
+                className,
+                "text-[clamp(2rem,4.9vw,3.125rem)] leading-[1.08] sm:leading-[1.04] lg:leading-[1]"
+            )}
+        >
             {text}
         </motion.h1>
     )
@@ -43,11 +50,16 @@ const SubHeading = ({ text, className }: { text: string, className?: string }) =
 
     return (
         <motion.p
-        initial={reduceMotion ? false : "hidden"}
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-        variants={subHeadingContainer}
-        className={cn("text-neutral-200/60 text-lg font-inter max-w-xl mt-10", className)}>
+            initial={reduceMotion ? false : "hidden"}
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={subHeadingContainer}
+            className={cn(
+                "text-description/60 font-inter max-w-lg tracking-[-0.01em]",
+                className,
+                "text-[clamp(0.875rem,1.5625vw,1rem)] mt-6 sm:mt-8 lg:mt-10"
+            )}
+        >
             {words.map((word, i) => (
                 <span key={i}>
                     <motion.span variants={subHeadingWord} className="inline-block">

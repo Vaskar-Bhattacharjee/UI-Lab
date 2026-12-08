@@ -5,9 +5,6 @@ import {
     ArrowUpRight,
     LayoutGrid,
     ShoppingBag,
-    CreditCard,
-    Database,
-    Lock,
     PanelsTopLeft,
 } from "lucide-react";
 import {
@@ -15,7 +12,6 @@ import {
     SiTailwindcss,
     SiFramer,
     SiBetterauth,
-    SiMongodb,
 } from "react-icons/si";
 import Link from "next/link";
 import {
@@ -467,6 +463,7 @@ export const NavMenus = () => {
     return (
         <div
             className="relative flex items-center gap-3"
+            onClick={close}
             onMouseLeave={close}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
@@ -478,19 +475,19 @@ export const NavMenus = () => {
                 onClick={close}
                 aria-haspopup="true"
                 aria-expanded={active === "services"}
-                className={`block rounded-lg px-3 py-2 text-lg font-inter text-neutral-200 transition-colors duration-200 hover:text-neutral-500`}
+                className={`block rounded-lg px-3 py-2 text-sm font-inter text-neutral-400 transition-colors duration-200 hover:text-neutral-500`}
             >
                 Services
             </Link>
 
             <Link
-                href="/work"
+                href="/#work"
                 onMouseEnter={() => setActive("work")}
                 onFocus={() => setActive("work")}
                 onClick={close}
                 aria-haspopup="true"
                 aria-expanded={active === "work"}
-                className={`block rounded-lg px-3 py-2 text-lg font-inter text-neutral-200 transition-colors duration-200 hover:text-neutral-500 `}
+                className={`block rounded-lg px-3 py-2 text-sm font-inter text-neutral-400 transition-colors duration-200 hover:text-neutral-500 `}
             >
                 Work
             </Link>

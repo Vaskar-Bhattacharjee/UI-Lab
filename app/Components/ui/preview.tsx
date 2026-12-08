@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useInView } from "motion/react";
-import { useRef, ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { IconArrowLeft } from "@tabler/icons-react";
 
 export default function DeliveryVisual() {
@@ -15,19 +15,21 @@ export default function DeliveryVisual() {
     return (
         <div
             ref={ref}
-            className="flex items-center justify-center font-inter relative h-full w-full select-none px-0 mask-b-from-50% mask-t-from-90% mask-x-from-95%"
+            className="flex items-center justify-center font-inter relative h-full w-full min-w-0 select-none px-0 mask-b-from-50% mask-t-from-90% mask-x-from-95%"
         >
             <motion.div
-                className="relative mt-90 h-150 w-70 rounded-[2.7rem] bg-neutral-950 p-[4px] shadow-border overflow-visible hover:scale-105 transition-transform duration-300 bg-gray-600"
+                className="relative mt-80 sm:mt-90 h-auto aspect-[7/15] w-[min(17.5rem,calc(100%-1rem))] sm:h-150 sm:w-70 rounded-[2.7rem] bg-neutral-950 p-[4px] shadow-border overflow-visible hover:scale-105 transition-transform duration-300 bg-gray-600"
             >
-                <div className="absolute top-38 -left-[9px] z-30 flex flex-col gap-1.5">
+                <div className="absolute top-[25.333%] sm:top-38 -left-[9px] z-30 flex flex-col gap-1.5">
                     <div className="h-5 w-[5px] rounded-l-sm bg-neutral-400 shadow-[0px_0px_1px_0px_var(--color-neutral-600)] dark:bg-neutral-600 dark:shadow-none" />
                     <div className="h-10 w-[5px] rounded-l-sm bg-neutral-400 shadow-[0px_0px_1px_0px_var(--color-neutral-600)] dark:bg-neutral-600 dark:shadow-none" />
                     <div className="h-10 w-[5px] rounded-l-sm bg-neutral-400 shadow-[0px_0px_1px_0px_var(--color-neutral-600)] dark:bg-neutral-600 dark:shadow-none" />
                 </div>
-                <div className="absolute top-44 -right-[9px] z-30 flex flex-col gap-1.5">
+
+                <div className="absolute top-[29.333%] sm:top-44 -right-[9px] z-30 flex flex-col gap-1.5">
                     <div className="h-15 w-[6px] rounded-r-sm bg-neutral-400 shadow-[0px_0px_1px_0px_var(--color-neutral-600)] dark:bg-neutral-600 dark:shadow-none" />
                 </div>
+
                 {/* screen */}
                 <motion.div
                     initial={{
@@ -38,7 +40,6 @@ export default function DeliveryVisual() {
                         opacity: 1,
                         backgroundColor: "#e0dddd",
                     }}
-                        
                     viewport={{
                         once: true,
                         amount: 0.35,
@@ -47,8 +48,8 @@ export default function DeliveryVisual() {
                         duration: 0.7,
                         delay: 0.8,
                     }}
-                    className="relative flex flex-col items-start justify-start gap-4 w-full h-full rounded-[2.45rem] overflow-hidden bg-transparent">
-
+                    className="relative flex flex-col items-start justify-start gap-4 w-full h-full rounded-[2.45rem] overflow-hidden bg-transparent"
+                >
                     <motion.div
                         className="absolute z-20 top-2 left-1/2 -translate-x-1/2 rounded-full bg-black overflow-hidden"
                         initial={{
@@ -58,7 +59,6 @@ export default function DeliveryVisual() {
                         whileInView={{
                             width: 118,
                             height: 28,
-                           
                         }}
                         viewport={{
                             once: true,
@@ -72,7 +72,6 @@ export default function DeliveryVisual() {
                         }}
                     >
                         <div className="relative flex h-full w-full items-center justify-center">
-
                             {/* activity */}
                             <motion.div
                                 className="flex items-center gap-1.5"
@@ -83,7 +82,7 @@ export default function DeliveryVisual() {
                                     x: 0,
                                 }}
                                 viewport={{
-                                    amount: 0.8
+                                    amount: 0.8,
                                 }}
                             >
                                 {[
@@ -129,18 +128,16 @@ export default function DeliveryVisual() {
                                     duration: 0.25,
                                     ease: [0.22, 1, 0.36, 1],
                                 }}
-                            >
-                                {/* <div className="absolute inset-[3px] rounded-full bg-neutral-700/70" /> */}
-                            </motion.div>
+                            />
                         </div>
                     </motion.div>
 
-
-
                     {/* top spacing */}
                     <div className="h-10 w-full shrink-0 -mt-1 z-10" />
-                    <div className="w-full px-4 pb-1.5  flex items-center gap-2">
+
+                    <div className="w-full px-4 pb-1.5 flex items-center gap-2">
                         <IconArrowLeft className="size-5 text-neutral-700 font-bold" />
+
                         <div className="size-6 rounded-full overflow-hidden relative shrink-0">
                             <Image
                                 src="https://images.pexels.com/photos/34009457/pexels-photo-34009457.jpeg"
@@ -149,8 +146,11 @@ export default function DeliveryVisual() {
                                 className="object-cover"
                             />
                         </div>
+
                         <div className="flex flex-col leading-tight">
-                            <span className="text-[13px] font-medium text-neutral-800">Sarah</span>
+                            <span className="text-[13px] font-medium text-neutral-800">
+                                Sarah
+                            </span>
                         </div>
                     </div>
 
@@ -186,20 +186,20 @@ export default function DeliveryVisual() {
                             ease: [0.22, 1, 0.36, 1],
                         }}
                     >
-                    <MyText
-                        text={
-                            <>
-                                It's coming along well. Here's the latest live preview:{" "}
-                                <a
-                                    href="https://devstudio.vercel.app"
-                                    className="text-blue-500 underline underline-offset-2"
-                                >
-                                    devstudio.vercel.app
-                                </a>
-                            </>
-                        }
-                        image="https://images.pexels.com/photos/38649182/pexels-photo-38649182.jpeg"
-                    />
+                        <MyText
+                            text={
+                                <>
+                                    It's coming along well. Here's the latest live preview:{" "}
+                                    <a
+                                        href="https://devstudio.vercel.app"
+                                        className="text-blue-500 underline underline-offset-2"
+                                    >
+                                        devstudio.vercel.app
+                                    </a>
+                                </>
+                            }
+                            image="https://images.pexels.com/photos/38649182/pexels-photo-38649182.jpeg"
+                        />
                     </motion.div>
 
                     <motion.div
@@ -275,6 +275,3 @@ const MyText = ({
         </div>
     );
 };
-
-
-

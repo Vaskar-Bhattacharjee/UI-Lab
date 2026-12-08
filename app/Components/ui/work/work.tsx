@@ -100,13 +100,14 @@ const Work = () => {
     return (
         <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 260, damping: 30 }}>
             <section
+                id="work"
                 aria-labelledby="work-heading"
                 className="relative w-full border-b border-b border-dashed border-white/[0.2] px-4 pb-24 pt-10 md:px-6 md:pb-32 md:pt-20 lg:pt-32 flex items-center"
             >
                 <div className="mx-auto w-full max-w-7xl ">
                     <Heading className="max-w-4xl text-center mx-auto" text="Some selected projects" />
                     <div className="mt-2">
-                        <p className="text-center text-lg text-neutral-200/50">
+                        <p className="text-center text-subheading-size text-description/60">
                             From concept to completion, we bring ideas to life with precision and creativity.
                         </p>
                     </div>

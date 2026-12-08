@@ -85,7 +85,7 @@ export const FAQ = ({ className }: FAQProps) => {
 
                     <SubHeading
                         text="The practical details of working with Devstudio: what I build, how projects move forward, and what you can expect at delivery."
-                        className="mt-5 max-w-[38ch] leading-[1.85] text-neutral-400"
+                        className="mt-5 max-w-[38ch]"
                     />
                 </motion.div>
 
@@ -165,7 +165,7 @@ export const FAQ = ({ className }: FAQProps) => {
                                             }}
                                             className="overflow-hidden"
                                         >
-                                            <p className="text-neutral-200/90 text-md ml-12 font-inter max-w-lg pb-5">
+                                            <p className="text-description/60 text-description-size ml-12 font-inter max-w-lg pb-5 tracking-wide">
                                                 {faq.answer}
                                             </p>
                                         </motion.div>

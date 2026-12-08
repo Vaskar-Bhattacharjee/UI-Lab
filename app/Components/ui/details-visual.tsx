@@ -1,25 +1,24 @@
-"use client"
+"use client";
 
-import { div } from "motion/react-client"
-import type { CSSProperties, ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react";
 
 type GridFrameProps = {
-    cols?: number
-    rows?: number
-    cellWidth?: number
-    cellHeight?: number
-    gap?: number
-    lineColor?: string
-    lineWidth?: number
-    cellBg?: string
-    radius?: number
-    extend?: number
-    mask?: boolean
-    maskInner?: number
-    maskOuter?: number
-    cells?: ReactNode[]
-    className?: string
-}
+    cols?: number;
+    rows?: number;
+    cellWidth?: number;
+    cellHeight?: number;
+    gap?: number;
+    lineColor?: string;
+    lineWidth?: number;
+    cellBg?: string;
+    radius?: number;
+    extend?: number;
+    mask?: boolean;
+    maskInner?: number;
+    maskOuter?: number;
+    cells?: ReactNode[];
+    className?: string;
+};
 
 export default function GridFrame({
     cols = 2,
@@ -34,22 +33,39 @@ export default function GridFrame({
     cells = [],
     className = "",
 }: GridFrameProps) {
+    const gridWidth = cols * cellWidth + (cols - 1) * gap;
+    const gridHeight = rows * cellHeight + (rows - 1) * gap;
+    const aspectRatio = gridWidth / gridHeight;
+
     const template: CSSProperties = {
         display: "grid",
-        gridTemplateColumns: `repeat(${cols}, ${cellWidth}px)`,
-        gridTemplateRows: `repeat(${rows}, ${cellHeight}px)`,
-        gap: `${gap}px`,
-    }
+        gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
+        gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
+        gap: `min(${gap}px, ${(gap / gridWidth) * 100}cqw)`,
+    };
 
+    const gridStyle: CSSProperties = {
+        ...template,
+        width: `min(100%, ${gridWidth}px, calc(100cqh * ${aspectRatio}))`,
+        aspectRatio: `${gridWidth} / ${gridHeight}`,
+    };
 
     return (
         <div
-            className={`relative w-full h-full flex items-center justify-center overflow-hidden mask-t-from-80% mask-r-from-80% mask-b-from-80% mask-l-from-80% ${className}`}
-            
+            className={`relative flex h-full min-h-0 w-full min-w-0 items-center justify-center overflow-hidden mask-t-from-80% mask-r-from-80% mask-b-from-80% mask-l-from-80% ${className}`}
+            style={{ containerType: "size" }}
         >
-            <div className="relative" style={template}>
-                {/* line layer: same grid as the cells, so lines always sit on the cell edges */}
-                    <div aria-hidden className="pointer-events-none absolute inset-0 z-20" style={template}>                    {Array.from({ length: cols }).map((_, c) => (
+            <div
+                className="relative max-h-full max-w-full"
+                style={gridStyle}
+            >
+                {/* Line layer */}
+                <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 z-20"
+                    style={template}
+                >
+                    {Array.from({ length: cols }).map((_, c) => (
                         <div
                             key={`v-${c}`}
                             className={`border-x-1 border-solid ${lineColor}`}
@@ -60,6 +76,7 @@ export default function GridFrame({
                             }}
                         />
                     ))}
+
                     {Array.from({ length: rows }).map((_, r) => (
                         <div
                             key={`h-${r}`}
@@ -73,12 +90,15 @@ export default function GridFrame({
                     ))}
                 </div>
 
-                {/* cells */}
+                {/* Cells */}
                 {Array.from({ length: cols * rows }).map((_, i) => (
                     <div
                         key={i}
-                        className="relative z-10 overflow-hidden [--pattern-fg:var(--color-gray-950)]/5 bg-neutral-950 [--pattern-fg:var(--color-neutral-400)]/10"
-                        style={{ background: cellBg, borderRadius: radius }}
+                        className="relative z-10 min-h-0 min-w-0 overflow-hidden [--pattern-fg:var(--color-gray-950)]/5 bg-neutral-950 [--pattern-fg:var(--color-neutral-400)]/10"
+                        style={{
+                            background: cellBg,
+                            borderRadius: radius,
+                        }}
                     >
                         <Pattern />
                         {cells[i]}
@@ -86,11 +106,11 @@ export default function GridFrame({
                 ))}
             </div>
         </div>
-    )
+    );
 }
 
 const Pattern = () => {
     return (
-        <div className="absolute inset-0.5 bg-[image:repeating-linear-gradient(315deg,_var(--pattern-fg)_0,_var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px] bg-fixed"></div>
-    )
-}
+        <div className="absolute inset-0.5 bg-[image:repeating-linear-gradient(315deg,_var(--pattern-fg)_0,_var(--pattern-fg)_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px] bg-fixed" />
+    );
+};

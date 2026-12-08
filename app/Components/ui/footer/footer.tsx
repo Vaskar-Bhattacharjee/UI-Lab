@@ -25,10 +25,10 @@ const footerLinks = {
 };
 
 const columnHeading =
-    "font-inter text-[11px] font-medium uppercase tracking-[0.16em] text-neutral-500";
+    "font-inter text-[14px] font-medium uppercase tracking-[-0.01em] text-neutral-100";
 
 const linkStyle =
-    "font-inter text-sm text-neutral-400 transition-colors duration-200 hover:text-neutral-100";
+    "font-inter text-sm text-description/80 transition-colors duration-200 hover:text-neutral-100";
 
 export const Footer = ({ className }: FooterProps) => {
     return (
@@ -53,7 +53,7 @@ export const Footer = ({ className }: FooterProps) => {
                             devstudio<span className="text-neutral-500">.</span>
                         </a>
 
-                        <p className="max-w-[32ch] font-inter text-sm leading-7 text-neutral-400">
+                        <p className="max-w-[32ch] font-inter text-description-size leading-[1.6] text-description/80">
                             An independent web development studio building
                             websites and digital products for startups and
                             growing businesses.
@@ -92,7 +92,7 @@ export const Footer = ({ className }: FooterProps) => {
                             {footerLinks.services.map((service) => (
                                 <span
                                     key={service}
-                                    className="font-inter text-sm text-neutral-400"
+                                    className="font-inter text-description-size text-description/80"
                                 >
                                     {service}
                                 </span>
@@ -112,7 +112,7 @@ export const Footer = ({ className }: FooterProps) => {
                             Get in touch
                         </h3>
 
-                        <p className="max-w-[25ch] font-inter text-[15px] leading-7 tracking-[-0.02em] text-neutral-200">
+                        <p className="max-w-[25ch] font-inter text-description-size leading-[1.6] tracking-[-0.02em] text-description/80">
                             Have a project in mind? Let's talk about what
                             you're building.
                         </p>

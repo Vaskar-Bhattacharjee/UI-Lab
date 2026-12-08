@@ -10,6 +10,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.4);
+
+  --color-heading: var(--color-neutral-100);
+  --color-subheading: var(--color-neutral-300);
+  --color-description: var(--color-neutral-400);
+
+  --text-heading-size: var(--text-5xl);
+  --text-subheading-size: 18px;
+  --text-description-size: 16px;
 }
 
 @media (prefers-color-scheme: dark) {
