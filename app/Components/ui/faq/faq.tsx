@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -43,8 +42,6 @@ const faqs = [
         answer:
             "Pricing depends on the scope of the project, its functionality, and the integrations required. A useful estimate starts with understanding exactly what needs to be designed and built.",
     },
-  
-
 ];
 
 interface FAQProps {
@@ -64,7 +61,7 @@ export const FAQ = ({ className }: FAQProps) => {
                 className
             )}
         >
-            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-14 px-4 py-24 sm:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-24 lg:py-32">
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 py-20 sm:gap-14 sm:px-6 sm:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16 lg:py-32 xl:gap-24">
 
                 {/* Section introduction */}
                 <motion.div
@@ -115,14 +112,22 @@ export const FAQ = ({ className }: FAQProps) => {
                                     onClick={() =>
                                         setOpenIndex(isOpen ? null : index)
                                     }
-                                    className="group flex w-full items-center gap-4 py-6 text-left sm:gap-6 sm:py-7"
+                                    className="group flex w-full items-start gap-4 py-6 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-neutral-500 focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950 sm:gap-6 sm:py-7"
                                 >
-                                    <span className="w-5 shrink-0 font-inter text-[16px]  text-neutral-600 transition-colors duration-300 group-hover:text-neutral-400">
+                                    {/* Number */}
+                                    <span className="w-5 shrink-0 font-inter text-[16px] text-neutral-600 transition-colors duration-300 group-hover:text-neutral-400">
                                         {String(index + 1).padStart(2, "0")}
                                     </span>
 
-                                    <SubHeading className="mt-0 text-neutral-200 cursor-pointer" text={faq.question} />
+                                    {/* Question */}
+                                    <div className="min-w-0 flex-1">
+                                        <SubHeading
+                                            className="!mt-0 leading-[1.4] text-neutral-100 cursor-pointer"
+                                            text={faq.question}
+                                        />
+                                    </div>
 
+                                    {/* Plus icon */}
                                     <motion.span
                                         animate={{ rotate: isOpen ? 45 : 0 }}
                                         transition={{
@@ -130,7 +135,7 @@ export const FAQ = ({ className }: FAQProps) => {
                                             ease,
                                         }}
                                         aria-hidden="true"
-                                        className="text-neutral-200/60 text-xl font-inter max-w-xl"
+                                        className="shrink-0 text-xl font-inter text-neutral-200/60"
                                     >
                                         +
                                     </motion.span>
@@ -147,9 +152,9 @@ export const FAQ = ({ className }: FAQProps) => {
                                                 reduceMotion
                                                     ? false
                                                     : {
-                                                        height: 0,
-                                                        opacity: 0,
-                                                    }
+                                                          height: 0,
+                                                          opacity: 0,
+                                                      }
                                             }
                                             animate={{
                                                 height: "auto",
@@ -165,7 +170,7 @@ export const FAQ = ({ className }: FAQProps) => {
                                             }}
                                             className="overflow-hidden"
                                         >
-                                            <p className="text-description/60 text-description-size ml-12 font-inter max-w-lg pb-5 tracking-wide">
+                                            <p className="ml-9 max-w-lg pb-5 font-inter text-description-size leading-[1.7] tracking-wide text-description/80 sm:ml-11">
                                                 {faq.answer}
                                             </p>
                                         </motion.div>
@@ -175,7 +180,6 @@ export const FAQ = ({ className }: FAQProps) => {
                         );
                     })}
                 </motion.div>
-
             </div>
         </section>
     );

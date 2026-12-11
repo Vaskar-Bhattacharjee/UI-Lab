@@ -19,7 +19,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <html lang="en" className={`${inter.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col overflow-x-clip">
 
-                {/* Page-wide vertical guides */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none fixed inset-0 z-0 flex justify-center"

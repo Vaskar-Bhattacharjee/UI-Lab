@@ -28,7 +28,7 @@ const columnHeading =
     "font-inter text-[14px] font-medium uppercase tracking-[-0.01em] text-neutral-100";
 
 const linkStyle =
-    "font-inter text-sm text-description/80 transition-colors duration-200 hover:text-neutral-100";
+    "py-0.5 font-inter text-sm text-description/80 transition-colors duration-200 hover:text-neutral-100";
 
 export const Footer = ({ className }: FooterProps) => {
     return (
@@ -38,13 +38,13 @@ export const Footer = ({ className }: FooterProps) => {
                 className
             )}
         >
-            <div className="relative mx-auto w-full max-w-7xl px-4">
+            <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
                 {/* Main footer content */}
-                <div className="grid grid-cols-1 gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr] lg:gap-16 lg:py-16">
+                <div className="grid grid-cols-1 gap-y-10 py-12 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-14 sm:py-14 lg:grid-cols-[1.4fr_0.8fr_1fr_1fr] lg:gap-x-16 lg:gap-y-0 lg:py-16">
 
                     {/* Brand */}
-                    <div className="flex flex-col items-start gap-4">
+                    <div className="flex min-w-0 flex-col items-start gap-4">
                         <a
                             href="#home"
                             aria-label="Devstudio home"
@@ -61,14 +61,14 @@ export const Footer = ({ className }: FooterProps) => {
                     </div>
 
                     {/* Navigation */}
-                    <div className="flex flex-col items-start gap-5">
+                    <div className="flex min-w-0 flex-col items-start gap-5">
                         <h3 className={columnHeading}>
                             Navigation
                         </h3>
 
                         <nav
                             aria-label="Footer navigation"
-                            className="flex flex-col items-start gap-3"
+                            className="flex flex-col items-start gap-2 sm:gap-3"
                         >
                             {footerLinks.navigation.map((link) => (
                                 <a
@@ -83,12 +83,12 @@ export const Footer = ({ className }: FooterProps) => {
                     </div>
 
                     {/* Services */}
-                    <div className="flex flex-col items-start gap-5">
+                    <div className="flex min-w-0 flex-col items-start gap-5">
                         <h3 className={columnHeading}>
                             Services
                         </h3>
 
-                        <div className="flex flex-col items-start gap-3">
+                        <div className="flex flex-col items-start gap-2 sm:gap-3">
                             {footerLinks.services.map((service) => (
                                 <span
                                     key={service}
@@ -101,7 +101,7 @@ export const Footer = ({ className }: FooterProps) => {
                     </div>
 
                     {/* Get in touch */}
-                    <div className="relative isolate flex flex-col items-start gap-5">
+                    <div className="relative isolate flex min-w-0 flex-col items-start gap-5">
                         {/* Subtle corner illumination */}
                         <div
                             aria-hidden="true"
@@ -134,7 +134,7 @@ export const Footer = ({ className }: FooterProps) => {
                 </div>
 
                 {/* Bottom bar */}
-                <div className="flex flex-col gap-3 border-t border-neutral-800 py-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-2 border-t border-neutral-800 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-6">
                     <p className="font-inter text-xs tracking-[-0.01em] text-neutral-500">
                         © {new Date().getFullYear()} Devstudio. All rights reserved.
                     </p>
