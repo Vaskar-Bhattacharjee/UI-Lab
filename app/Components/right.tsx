@@ -42,7 +42,7 @@ const Column = ({
     return (
         <div className="relative h-full w-1/2 overflow-hidden">
             <motion.div
-                className="flex flex-col gap-6 will-change-transform opacity-20 md:opacity-100"
+                className="flex flex-col gap-6 will-change-transform"
                 animate={reduceMotion ? undefined : { y: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
                 transition={reduceMotion ? undefined : { duration, delay, repeat: Infinity, ease: "linear", repeatType: "loop" }}
             >

@@ -34,14 +34,8 @@ export const Navbar = () => {
 const DesktopNavbar = () => {
     return (
         <div className="mx-auto hidden w-full max-w-7xl items-center justify-between bg-transparent px-4 py-5 md:flex">
-        <div className="group inline-flex items-center gap-0 cursor-pointer transition-[gap,transform] duration-300 ease-out hover:gap-2 hover:scale-105">
-            <span className="inline-flex shrink-0 origin-center transition-transform duration-300 ease-out group-hover:-rotate-12">
-                <DevstudioMark />
-            </span>
 
-            <BrandName />
-        </div>
-
+            <NavbarBrand />
             <div className="flex items-center gap-3">
                 <NavMenus />
 
@@ -234,6 +228,20 @@ const MobileNavbar = () => {
     );
 };
 
+export const NavbarBrand = () => {
+    return (
+        <div
+            onClick={() => window.location.href = '/'}
+            className="group inline-flex items-center gap-0 cursor-pointer transition-[gap,transform] duration-300 ease-out hover:gap-1 hover:scale-102">
+            <span className="inline-flex shrink-0 origin-center transition-transform duration-300 ease-out group-hover:-rotate-8">
+                <DevstudioMark />
+            </span>
+
+            <BrandName />
+        </div>
+    );
+};
+
 const NavIcon = ({ compact = false }: { compact?: boolean }) => {
     return (
         <div
@@ -265,10 +273,10 @@ const BrandName = ({ compact = false }: { compact?: boolean }) => {
             className={
                 compact
                     ? "font-inter text-[18px] font-semibold tracking-[-0.055em] text-neutral-100 group"
-                    : "text-xl font-bold text-neutral-100 group"
+                    : "text-lg font-semibold text-neutral-100 group tracking-[-0.01em]"
             }
         >
-            Devstudio
+            devstudio
         </div>
     );
 };

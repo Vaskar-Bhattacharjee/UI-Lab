@@ -57,6 +57,18 @@ export const Graph = ({
                     }
                 />
             ))}
+
+            {/* Fade bars into the card's own background tone, bottom edge */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-2/5 bg-linear-to-t from-neutral-950 to-transparent"
+            />
+
+            {/* Fade only the right portion (last bar), same background tone */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-20 w-1/5 bg-linear-to-l from-neutral-950 to-transparent"
+            />
         </div>
     );
 };
@@ -84,17 +96,18 @@ export const Bar = ({
             onMouseLeave={() => setHovered(false)}
             className="group relative z-10 flex h-full min-w-0 flex-1 cursor-pointer items-end"
         >
-            <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                whileInView={{ height: `${height}%`, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                    duration: reduceMotion ? 0 : 0.8,
-                    delay: reduceMotion ? 0 : delay,
-                    ease: [0.22, 1, 0.36, 1],
-                }}
-                className="relative w-full rounded-t-md border border-b-0 border-neutral-700 bg-neutral-300 transition-colors duration-300 ease-out group-hover:bg-neutral-100"
-            >
+            <div style={{ height: `${height}%` }} className="relative w-full">
+                <motion.div
+                    initial={{ scaleY: 0, opacity: 0 }}
+                    animate={{ scaleY: 1, opacity: 1 }}
+                    transition={{
+                        duration: reduceMotion ? 0 : 0.8,
+                        delay: reduceMotion ? 0 : delay,
+                        ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="absolute inset-0 origin-bottom rounded-t-md border border-b-0 border-neutral-700 bg-neutral-300 transition-colors duration-300 ease-out group-hover:bg-neutral-100"
+                />
+
                 <div className="pointer-events-none absolute inset-x-0 bottom-full flex justify-center pb-2">
                     <AnimatePresence>
                         {hovered && (
@@ -141,7 +154,7 @@ export const Bar = ({
                         )}
                     </AnimatePresence>
                 </div>
-            </motion.div>
+            </div>
         </div>
     );
 };

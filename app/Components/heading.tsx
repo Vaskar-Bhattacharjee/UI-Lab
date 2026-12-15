@@ -40,7 +40,7 @@ const subHeadingWord: Variants = {
         opacity: 1,
         filter: "blur(0px)",
         y: 0,
-        transition: { duration: 0.35, ease: headingEase },
+        transition: { duration: 0.15, ease: headingEase },
     },
 };
 

@@ -2,6 +2,7 @@
 "use client";
 
 import { cn } from "@/app/lib/utils";
+import { NavbarBrand } from "../navbar";
 
 interface FooterProps {
     className?: string;
@@ -45,13 +46,7 @@ export const Footer = ({ className }: FooterProps) => {
 
                     {/* Brand */}
                     <div className="flex min-w-0 flex-col items-start gap-4">
-                        <a
-                            href="#home"
-                            aria-label="Devstudio home"
-                            className="font-inter text-2xl font-semibold tracking-[-0.06em] text-neutral-100"
-                        >
-                            devstudio<span className="text-neutral-500">.</span>
-                        </a>
+                        <NavbarBrand />
 
                         <p className="max-w-[32ch] font-inter text-description-size leading-[1.6] text-description/80">
                             An independent web development studio building

@@ -75,20 +75,25 @@ const Card = ({
             style={{
                 zIndex,
             }}
-            className="absolute flex h-[min(17.5rem,calc(100cqh-1rem))] w-[min(30rem,calc(100cqw-1rem))] min-w-0 flex-col items-center justify-start overflow-hidden rounded-xl border border-neutral-700 bg-neutral-950 p-2.5 mask-b-from-70% ml-2 mask-r-from-50% sm:ml-4 sm:p-3 lg:ml-10 lg:h-70 lg:w-120"
+            className="absolute isolate flex h-[min(17.5rem,calc(100cqh-1rem))] w-[min(30rem,calc(100cqw-1rem))] min-w-0 flex-col items-center justify-start overflow-hidden rounded-xl p-2.5 ml-2 sm:ml-4 sm:p-3 lg:ml-10 lg:h-70 lg:w-120"
         >
             <div
-                aria-hidden
-                className="pointer-events-none absolute left-0 -top-10 h-[58%] w-[42%] rounded-full bg-neutral-400/20 blur-[60px] lg:h-40 lg:w-50 lg:blur-[80px]"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 rounded-xl border border-neutral-700 bg-neutral-950 mask-b-from-70% mask-r-from-50%"
             />
 
-            <div className="relative flex w-full min-w-0 items-center justify-between">
+            <div
+                aria-hidden
+                className="pointer-events-none absolute left-0 -top-10 z-10 h-[58%] w-[42%] rounded-full bg-neutral-400/20 blur-[60px] lg:h-40 lg:w-50 lg:blur-[80px]"
+            />
+
+            <div className="relative z-20 flex w-full min-w-0 items-center justify-between">
                 <h2 className="rounded-md border border-neutral-700 px-3 py-1 text-sm font-medium text-neutral-500">
                     {title}
                 </h2>
             </div>
 
-            <div className="relative w-full min-w-0 flex-1">
+            <div className="relative z-20 w-full min-w-0 flex-1">
                 {children}
             </div>
         </motion.div>
